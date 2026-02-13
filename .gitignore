@@ -12,6 +12,8 @@ wheels/
 # Intellij Idea files
 .idea/
 
+# Secrets
 .env
 .env.prod
 .env.dev
+.env copy
