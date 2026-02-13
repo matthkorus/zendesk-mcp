@@ -1,3 +1,5 @@
+> This is a fork of https://github.com/reminia/zendesk-mcp-server that prevents the agent from posting public comments.
+
 # Zendesk MCP Server
 
 ![ci](https://github.com/reminia/zendesk-mcp-server/actions/workflows/ci.yml/badge.svg)
