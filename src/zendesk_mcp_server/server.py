@@ -215,11 +215,6 @@ async def handle_list_tools() -> list[types.Tool]:
                     "comment": {
                         "type": "string",
                         "description": "The comment text/content to add"
-                    },
-                    "public": {
-                        "type": "boolean",
-                        "description": "Whether the comment should be public",
-                        "default": True
                     }
                 },
                 "required": ["ticket_id", "comment"]
@@ -312,11 +307,9 @@ async def handle_call_tool(
         elif name == "create_ticket_comment":
             if not arguments:
                 raise ValueError("Missing arguments")
-            public = arguments.get("public", True)
             result = zendesk_client.post_comment(
                 ticket_id=arguments["ticket_id"],
-                comment=arguments["comment"],
-                public=public
+                comment=arguments["comment"]
             )
             return [types.TextContent(
                 type="text",
